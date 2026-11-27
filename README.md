@@ -1,29 +1,23 @@
-# Exams-project-data-mining_Eridu-Moses-
-This is end of sem project on DATA MINING, MODELLING AND ANALYTICS
-
 1. Project overview
 Olist, the largest department store in Brazil, wants to understand its marketplace, identify purchasing patterns, prioritise unusual orders for review and improve delivery reliability. This project analyses the Olist Brazilian E-commerce public dataset to support those goals. The work is done in a single Google Colab notebook (Exams.ipynb) written in Python.
 Dataset source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 2. Tasks
-No.	Task
-1	Explore and comment on the data and carry out necessary data preparation, with justification.
-2	Discover product categories frequently purchased together. How can this information help increase sales?
-3	Segment sellers by sales and service characteristics. How can Olist position itself to better serve, and thus retain, these segments?
-4	Identify unusual orders that merit operational review, with justification.
-5	Develop a model or models to predict whether an order will arrive late, and the number of days that order will take from purchase to delivery.
+Task 1: Explore and comment on the data and carry out necessary data preparation, with justification.
+Task 2: Discover product categories frequently purchased together. How can this information help increase sales?
+Task 3: Segment sellers by sales and service characteristics. How can Olist position itself to better serve, and thus retain, these segments?
+Task 4: Identify unusual orders that merit operational review, with justification.
+Task 5: Develop a model or models to predict whether an order will arrive late, and the number of days that order will take from purchase to delivery.
 3. Data
 The dataset has nine related CSV files. Tables are explored and cleaned one by one before being merged into an order-level analytical dataset.
-File	Contents
-olist_customers_dataset.csv	Customer identifiers and location
-olist_orders_dataset.csv	Order status and purchase/approval/delivery timestamps
-olist_order_items_dataset.csv	Items per order, price, freight, seller
-olist_order_payments_dataset.csv	Payment type and value
-olist_order_reviews_dataset.csv	Review scores and comments
-olist_products_dataset.csv	Product category and physical attributes
-olist_sellers_dataset.csv	Seller identifiers and location
-olist_geolocation_dataset.csv	Zip-code coordinates
-product_category_name_translation.csv	Portuguese to English category names
-
+•	olist_customers_dataset.csv: Customer identifiers and location
+•	olist_orders_dataset.csv: Order status and purchase/approval/delivery timestamps
+•	olist_order_items_dataset.csv: Items per order, price, freight, seller
+•	olist_order_payments_dataset.csv: Payment type and value
+•	olist_order_reviews_dataset.csv: Review scores and comments
+•	olist_products_dataset.csv: Product category and physical attributes
+•	olist_sellers_dataset.csv: Seller identifiers and location
+•	olist_geolocation_dataset.csv: Zip-code coordinates
+•	product_category_name_translation.csv: Portuguese to English category names
 Key relationships: customer_id links customers to orders; order_id links orders to items, payments and reviews; product_id and seller_id link items to products and sellers.
 4. Approach by task
 Task 1: Data exploration and preparation
@@ -53,8 +47,3 @@ Task 5: Predictive modelling
 •	Late-delivery model: Logistic Regression performed best (F1 0.1792, recall 60.33%, precision 10.52% after threshold optimisation).
 •	Delivery-time model: Linear Regression was best (MAE 4.25 days, RMSE 5.92 days) but R-squared was slightly negative (-0.0055).
 •	Both models are preliminary and have limited predictive power; carrier performance, distance and dispatch practices could improve them.
-Note: the notebook calls seaborn (sns) for several charts, so seaborn is included even though the import is not visible in the code cells. If you see a NameError for sns, add import seaborn as sns near the other imports.
-8. Limitations
-•	Model performance is weak (low precision for late deliveries and negative R-squared for delivery duration); results should not be used as an operational forecasting system.
-•	The market basket associations are weak and infrequent, so cross-selling ideas should be tested before wide rollout.
-•	The analysis is observational and based on historical data from the public Olist dataset.
