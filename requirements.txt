@@ -1,0 +1,18 @@
+# Olist E-commerce Analysis (Exams.ipynb)
+# Install with:  pip install -r requirements.txt
+# Versions are lower bounds, not exact pins.
+
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+matplotlib>=3.7
+seaborn>=0.12      # used for sns.lineplot / sns.barplot in the EDA charts
+mlxtend>=0.22      # Apriori and association rules (Task 2)
+tabulate>=0.9      # formatted console tables
+
+# Notebook runtime (needed only to run the .ipynb outside Google Colab)
+ipython>=8.0
+jupyter>=1.0
+
+# NOTE: 'google.colab' is built into Google Colab and cannot be installed with pip.
+# Outside Colab, replace the files.upload() cell with a local path to the Olist zip/CSV files.
